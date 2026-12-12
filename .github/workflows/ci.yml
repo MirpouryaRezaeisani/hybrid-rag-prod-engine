@@ -15,9 +15,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install lightweight test dependencies
+      - name: Install production & test dependencies
         run: |
-          pip install fastapi uvicorn pydantic numpy pyyaml rank-bm25 qdrant-client pytest httpx
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-prod.txt
+          pip install pytest httpx
       - name: Run unit & FastAPI integration tests
         run: |
           PYTHONPATH=. pytest -v
